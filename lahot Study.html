@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ملخص لاهوت مقارن</title>
+    <!-- تحميل Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- تحميل خط Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Cairo:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* استخدام خط Cairo للمحتوى العربي */
+        body {
+            font-family: 'Cairo', 'Inter', sans-serif;
+        }
+        
+        /* إخفاء المحتوى القابل للطي بشكل افتراضي */
+        .accordion-content {
+            display: none;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out;
+        }
+
+        /* ستايل للسهم عند الفتح والإغلاق */
+        .accordion-button svg {
+            transition: transform 0.2s ease-in-out;
+        }
+        .accordion-button[aria-expanded="true"] svg {
+            transform: rotate(180deg);
+        }
+
+        /* ستايل للنافذة المنبثقة (Modal) */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(0, 0, 0, 0.6);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 50;
+        }
+        .modal-content {
+            background-color: white;
+            padding: 24px;
+            border-radius: 8px;
+            width: 90%;
+            max-width: 600px;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+        
+        /* ستايل زر مساعد المذاكرة */
+        .gemini-trigger {
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 1.25rem; /* 20px */
+            line-height: 1;
+            padding: 0 8px;
+            color: #4a90e2; /* لون أزرق مميز */
+            transition: transform 0.2s;
+        }
+        .gemini-trigger:hover {
+            transform: scale(1.2);
+        }
+    </style>
+</head>
+<body class="bg-gray-100 text-gray-800">
+
+    <div class="container mx-auto p-4 md:p-8 max-w-4xl">
+        
+        <!-- العنوان الرئيسي -->
+        <header class="text-center mb-8">
+            <h1 class="text-3xl md:text-4xl font-bold text-blue-800">ملخص مذاكرة: لاهوت مقارن</h1>
+            <p class="text-lg text-gray-600 mt-2">ملخص لأهم نقاط الاختلاف العقيدي</p>
+            <!-- Global Gemini Buttons -->
+            <div class="flex justify-center gap-4 mt-4">
+                <button id="key-terms-btn" class="bg-indigo-600 text-white font-semibold py-2 px-4 rounded-lg hover:bg-indigo-700 transition-colors">
+                    ✨ أهم المصطلحات
+                </button>
+                <button id="quiz-me-btn" class="bg-teal-600 text-white font-semibold py-2 px-4 rounded-lg hover:bg-teal-700 transition-colors">
+                    ✨ اختبر معلوماتي
+                </button>
+            </div>
+        </header>
+
+        <!-- حاوية الأقسام الرئيسية -->
+        <div class="space-y-6" id="theology-sections">
+
+            <!-- القسم الأول: الروم الأرثوذوكس -->
+            <section class="bg-white rounded-lg shadow-md overflow-hidden">
+                <h2 class="text-2xl font-bold bg-blue-700 text-white p-4">
+                    الاختلافات مع الروم الأرثوذوكس
+                </h2>
+                <div class="p-4 space-y-4">
+                    <!-- نقطة 1: طبيعة المسيح -->
+                    <div class="accordion-item">
+                        <button class="accordion-button flex justify-between items-center w-full text-lg font-semibold text-right p-3 bg-blue-50 rounded-lg hover:bg-blue-100 transition-colors" aria-expanded="false">
+                            <div class="flex items-center">
+                                <span class="gemini-trigger" data-context="طبيعة المسيح (Christology) - وجهة النظر الأرثوذكسية (Miaphysites)">✨</span>
+                                <span>طبيعة المسيح (Christology)</span>
+                            </div>
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                        </button>
+                        <div class="accordion-content p-3 text-gray-700 space-y-2">
+                            <p><strong class="text-blue-600">وجهة النظر الأرثوذكسية (Miaphysites):</strong> "طبيعة واحدة لله الكلمة المتجسد" (ميافيزيس) من طبيعتين (لاهوت وناسوت) باتحاد أقنومي حقيقي منذ اللحظة الأولى للتجسد، بغير اختلاط ولا امتزاج ولا تغيير ولا انفصال. (القديس كيرلس الكبير)</p>
+                            <p><strong class="text-gray-600">الخلاف التاريخي:</strong> الخلاف حول مجمع خلقيدونية (451 م) وطومس لاون. تم التوصل لاتفاق لاهوتي في 1989 (دير الأنبا بيشوي) لكنه لم يُقر رسمياً من كنائس الروم.</p>
+                        </div>
+                    </div>
+
+                    <!-- نقطة 2: الخطية الأصلية -->
+                    <div class="accordion-item">
+                        <button class="accordion-button flex justify-between items-center w-full text-lg font-semibold text-right p-3 bg-blue-50 rounded-lg hover:bg-blue-100 transition-colors" aria-expanded="false">
+                            <div class="flex items-center">
+                                <span class="gemini-trigger" data-context="الخطية الأصلية - الفرق بين البعد القضائي والبعد الشفائي في اللاهوت الأرثوذكسي والروم الأرثوذكس">✨</span>
+                                <span>وراثة الخطية الأصلية</span>
+                            </div>
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                        </button>
+                        <div class="accordion-content p-3 text-gray-700 space-y-2">
+                            <p><strong class="text-blue-600">وجهة النظر الأرثوذكسية:</strong> نؤمن بوراثة الخطية الجدية ببعديها:</p>
+                            <ul class="list-disc pr-6 space-y-1">
+                                <li><strong class="text-gray-800">البعد القضائي:</strong> وراثة الخطية نفسها وحكم الموت.</li>
+                                <li><strong class="text-gray-800">البعد الشفائي:</strong> وراثة فساد الطبيعة البشرية ونتائج الخطية.</li>
+                            </ul>
+                            <p>المسيح بفدائه وتجسده رفع عنا <strong class="text-blue-600">حكم الموت</strong> ووهبنا الحياة الأبدية (البعد القضائي)، و<strong class="text-blue-600">شفانا من فساد الطبيعة</strong> (البعد الشفائي).</p>
+                            <p><strong class="text-blue-600">أدلة إيماننا (البعد القضائي):</strong></p>
+                            <ul class="list-disc pr-6 space-y-1 text-sm">
+                                <li><strong>الكتاب المقدس:</strong> (رو 5: 12) "إِذْ أَخْطَأَ الْجَمِيعُ"، (مز 51: 5) "هأَنَذَا بِالإِثْمِ حُبِلَ بِي".</li>
+                                <li><strong>المجامع:</strong> مجمع قرطاجنة (418م) ومجمع أفسس (431م) حرما من ينكر وراثة الخطية.</li>
+                                <li><strong>قانون الإيمان:</strong> "نعترف بمعمودية واحدة لمغفرة الخطايا" (خطايا الأطفال غير شخصية).</li>
+                                <li><strong>الليتورجيا:</strong> "غرس واحد نهيتني أن آكل منه فأكلت بإرادتي" (القداس الغريغوري).</li>
+                                <li><strong>الآباء:</strong> القديس أثناسيوس ("أخطأنا فيه") والقديس كيرلس ("لأننا أخطأنا في آدم أولاً").</li>
+                            </ul>
+                            <p class="mt-2"><strong class="text-gray-600">وجهة نظر الروم الأرثوذوكس:</strong> الإنسان يرث <strong class="text-gray-800">نتائج الخطية فقط</strong> (الفساد والموت)، أي البعد الشفائي، لكنه لا يرث الخطية نفسها أو حكم الموت (البعد القضائي)، لأن كل إنسان مسؤول عن خطيته الشخصية.</p>
+                        </div>
+                    </div>
+
+                    <!-- نقطة 3: العقوبة والعدل الإلهي -->
+                    <div class="accordion-item">
+                        <button class="accordion-button flex justify-between items-center w-full text-lg font-semibold text-right p-3 bg-blue-50 rounded-lg hover:bg-blue-100 transition-colors" aria-expanded="false">
+                            <div class="flex items-center">
+                                <span class="gemini-trigger" data-context="العقوبة والعدل الإلهي - الفرق بين مفهوم الفداء كـ(شفاء) ومفهومه كـ(بدلية عقابية)">✨</span>
+                                <span>العقوبة والعدل الإلهي</span>
+                            </div>
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                        </button>
+                        <div class="accordion-content p-3 text-gray-700 space-y-2">
+                            <p><strong class="text-blue-600">وجهة النظر الأرثوذكسية:</strong> تؤكد على العدل الإلهي والموت النيابي (البدلية العقابية). "أنا اختطفت لي قضية الموت" (القداس الغريغوري)، "أنت يا سيدي حولت لي العقوبة خلاصاً". المسيح بذل نفسه "فدية عن كثيرين" (مت 20: 28) لمواجهة "غضب الله المعلن" (رو 1: 18).</p>
+                            <p><strong class="text-gray-600">وجهة نظر اللاهوت البيزنطي:</strong> الله ليس سبب الموت. موت الإنسان لا يشبع أي احتياج للترضية القضائية. الإنسان مات لأنه ابتعد بحريته عن مصدر الحياة. الفداء هو "شفاء" للطبيعة البشرية.</p>
+                        </div>
+                    </div>
+                    
+                    <!-- نقطة 4: تأليه الإنسان (Theosis) -->
+                    <div class="accordion-item">
+                        <button class="accordion-button flex justify-between items-center w-full text-lg font-semibold text-right p-3 bg-blue-50 rounded-lg hover:bg-blue-100 transition-colors" aria-expanded="false">
+                            <div class="flex items-center">
+                                <span class="gemini-trigger" data-context="عقيدة تأليه الإنسان (Theosis) - ما معنى (شركة الطبيعة الإلهية) وما هي حدودها؟">✨</span>
+                                <span>تأليه الإنسان (Theosis)</span>
+                            </div>
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                        </button>
+                        <div class="accordion-content p-3 text-gray-700 space-y-2">
+                            <p><strong class="text-blue-600">وجهة النظر الأرثوذكسية:</strong> نؤمن بـ "شركة الطبيعة الإلهية" (2 بط 1: 4) كعطية <strong class="text-blue-600">بالنعمة</strong>، وليست بالطبيعة أو الجوهر. نحن "نصير آلهة بالنعمة" لا بالجوهر.</p>
+                            <p><strong class="text-gray-800">ما نشارك فيه (مكتسب بالنعمة):</strong> الخلود، عدم الفساد، المجد والرفعة، البر والقداسة، البنوة لله والاتحاد به، الحب، الإرادة (المتحدة مع الله)، السعادة الأبدية.</p>
+                            <p><strong class="text-gray-800">التمييز الهام:</strong> هذه الشركة مكتسبة، وننالها "على قدر استطاعتنا" كمخلوقين محدودين، ولا نصير "غير محدودين" مثل الله. هذا ما نتكلل به في الحياة الأبدية.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- القسم الثاني: الكاثوليك -->
+            <section class="bg-white rounded-lg shadow-md overflow-hidden">
+                <h2 class="text-2xl font-bold bg-green-700 text-white p-4">
+                    الاختلافات مع الكاثوليك
+                </h2>
+                <div class="p-4 space-y-4">
+                    <!-- نقطة 1: انبثاق الروح القدس -->
+                    <div class="accordion-item">
+                        <button class="accordion-button flex justify-between items-center w-full text-lg font-semibold text-right p-3 bg-green-50 rounded-lg hover:bg-green-100 transition-colors" aria-expanded="false">
+                            <div class="flex items-center">
+                                <span class="gemini-trigger" data-context="عقيدة انبثاق الروح القدس (Filioque) - الفرق بين الانبثاق الأزلي والإرسال الزمني">✨</span>
+                                <span>انبثاق الروح القدس (Filioque)</span>
+                            </div>
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                        </button>
+                        <div class="accordion-content p-3 text-gray-700 space-y-2">
+                            <p><strong class="text-blue-600">وجهة النظر الأرثوذكسية:</strong> الروح القدس ينبثق من الآب وحده (انبثاق أزلي). "رُوحُ الْحَقِّ، الَّذِي مِنْ عِنْدِ الآبِ يَنْبَثِقُ" (يو 15: 26).</p>
+                            <p>يوجد فرق جوهري بين "الانبعاث/الانبثاق" (فعل أزلي خاص بالآب وحده) و "الإرسال" (فعل زمني للعالم، وهو يتم من الآب "يُرْسِلُهُ الآبُ" يو 14: 26، ومن الابن "أَنَا أُرْسِلُهُ" يو 15: 26).</p>
+                            <p><strong class="text-gray-600">وجهة النظر الكاثوليكية:</strong> الروح القدس ينبثق من الآب و"الابن" (Filioque). هذا خطأ لأنه يخلط بين الانبثاق الأزلي والإرسال الزمني.</p>
+                        </div>
+                    </div>
+
+                    <!-- نقطة 2: الحبل بلا دنس -->
+                    <div class="accordion-item">
+                        <button class="accordion-button flex justify-between items-center w-full text-lg font-semibold text-right p-3 bg-green-50 rounded-lg hover:bg-green-100 transition-colors" aria-expanded="false">
+                            <div class="flex items-center">
+                                <span class="gemini-trigger" data-context="عقيدة الحبل بلا دنس - لماذا ترفضها الأرثوذكسية وما هي الأدلة؟">✨</span>
+                                <span>الحبل بلا دنس</span>
+                            </div>
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                        </button>
+                        <div class="accordion-content p-3 text-gray-700 space-y-2">
+                            <p><strong class="text-blue-600">وجهة النظر الأرثوذكسية:</strong> جميع البشر يولدون بالخطية الأصلية، بما في ذلك السيدة العذراء. هي نفسها احتاجت إلى الخلاص، وقالت: "تَبْتَهِجُ رُوحِي بِاللهِ مُخَلِّصِي" (لو 1: 47).</p>
+                            <p><strong class="text-gray-600">وجهة النظر الكاثوليكية:</strong> السيدة العذراء مريم حُبل بها بلا دنس الخطية الأصلية (عقيدة الحبل بلا دنس).</p>
+                        </div>
+                    </div>
+                    
+                    <!-- نقطة 3: رئاسة البابا -->
+                    <div class="accordion-item">
+                        <button class="accordion-button flex justify-between items-center w-full text-lg font-semibold text-right p-3 bg-green-50 rounded-lg hover:bg-green-100 transition-colors" aria-expanded="false">
+                            <div class="flex items-center">
+                                <span class="gemini-trigger" data-context="رئاسة بابا روما - كيف يتم تفسير آية (على هذه الصخرة) أرثوذكسياً؟">✨</span>
+                                <span>رئاسة القديس بطرس وبابا روما</span>
+                            </div>
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                        </button>
+                        <div class="accordion-content p-3 text-gray-700 space-y-2">
+                            <p><strong class="text-blue-600">وجهة النظر الأرثوذكسية:</strong> آية "عَلَى هذِهِ الصَّخْرَةِ أَبْني كَنِيسَتِي" (مت 16: 18) تشير إلى "إيمان" بطرس وليس "شخصه". السلطان (الحل والربط) مُنح لجميع الرسل (مت 18: 18). العظمة هي في الخدمة (مت 20: 25).</p>
+                            <p><strong class="text-gray-600">وجهة النظر الكاثوليكية:</strong> المسيح أسس الكنيسة على شخص القديس بطرس، وبابا روما هو خليفته وله رئاسة سلطانية على الكنيسة كلها.</p>
+                        </div>
+                    </div>
+                    
+                    <!-- نقطة 4: عصمة البابا -->
+                    <div class="accordion-item">
+                        <button class="accordion-button flex justify-between items-center w-full text-lg font-semibold text-right p-3 bg-green-50 rounded-lg hover:bg-green-100 transition-colors" aria-expanded="false">
+                            <div class="flex items-center">
+                                <span class="gemini-trigger" data-context="عقيدة عصمة بابا روما من الخطأ">✨</span>
+                                <span>عصمة بابا روما</span>
+                            </div>
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                        </button>
+                        <div class="accordion-content p-3 text-gray-700 space-y-2">
+                            <p><strong class="text-blue-600">وجهة النظر الأرثوذكسية:</strong> السلطة التعليمية في الكنيسة مشتركة بين جميع الأساقفة (سلطة مجمعية). لا يوجد إنسان واحد معصوم من الخطأ.</p>
+                            <p><strong class="text-gray-600">وجهة النظر الكاثوليكية:</strong> البابا معصوم من الخطأ "بقوة منصبه" عندما يتحدث بصفته الراعي والمعلم لجميع المؤمنين (عقيدة أُقرت في المجمع الفاتيكاني الأول).</p>
+                        </div>
+                    </div>
+
+                    <!-- نقطة 5: المطهر -->
+                    <div class="accordion-item">
+                        <button class="accordion-button flex justify-between items-center w-full text-lg font-semibold text-right p-3 bg-green-50 rounded-lg hover:bg-green-100 transition-colors" aria-expanded="false">
+                            <div class="flex items-center">
+                                <span class="gemini-trigger" data-context="عقيدة المطهر الكاثوليكية (Purgatory) وما هي (زوائد القديسين)؟">✨</span>
+                                <span>المطهر (Purgatory)</span>
+                            </div>
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                        </button>
+                        <div class="accordion-content p-3 text-gray-700 space-y-2">
+                            <p><strong class="text-blue-600">وجهة النظر الأرثوذكسية:</strong> الروح تذهب إما إلى النعيم (الفردوس) أو الجحيم. لا يوجد مكان وسيط للتطهير، ولا يوجد دليل كتابي واضح يدعم هذه الفكرة.</p>
+                            <p><strong class="text-gray-600">وجهة النظر الكاثوليكية:</strong> الأفراد الذين لم يتوبوا توبة كاملة يُعاقبون في المطهر لتطهيرهم قبل دخول الفردوس. يمكن مساعدة هذه النفوس بصلوات المؤمنين، القداسات، صكوك الغفران، و "زوائد القديسين".</p>
+                        </div>
+                    </div>
+                    
+                    <!-- نقطة 6: خلاص غير المؤمنين -->
+                    <div class="accordion-item">
+                        <button class="accordion-button flex justify-between items-center w-full text-lg font-semibold text-right p-3 bg-green-50 rounded-lg hover:bg-green-100 transition-colors" aria-expanded="false">
+                            <div class="flex items-center">
+                                <span class="gemini-trigger" data-context="عقيدة خلاص غير المؤمنين - الرد الأرثوذكسي">✨</span>
+                                <span>خلاص غير المؤمنين</span>
+                            </div>
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                        </button>
+                        <div class="accordion-content p-3 text-gray-700 space-y-2">
+                            <p><strong class="text-blue-600">وجهة النظر الأرثوذكسية:</strong> نرفض عقيدة خلاص غير المؤمنين. الخلاص يعتمد على الإيمان الشخصي بيسوع المسيح والأسرار المقدسة.</p>
+                            <ul class="list-disc pr-6 space-y-1 text-sm">
+                                <li>"الَّذِي يُؤْمِنُ بِالابْنِ لَهُ حَيَاةٌ أَبَدِيَّةٌ، وَالَّذِي لا يُؤْمِنُ بِالابْنِ لَنْ يَرَى حَيَاةً بَلْ يَمْكُثُ عَلَيْهِ غَضَبُ اللهِ" (يو 3: 36).</li>
+                                <li>ضرورة المعمودية: "إِنْ كَانَ أَحَدٌ لا يُولَدُ مِنَ الْمَاءِ وَالرُّوحِ لا يَقْدِرُ أَنْ يَدْخُلَ مَلَكُوتَ اللهِ" (يو 3: 5).</li>
+                                <li>ضرورة التناول: "إِنْ لَمْ تَأْكُلُوا جَسَدَ ابْنِ الإِنْسَانِ وَتَشْرَبُوا دَمَهُ، فَلَيْسَ لَكُمْ حَيَاةٌ فِيكُمْ" (يو 6: 53).</li>
+                            </ul>
+                            <p><strong class="text-gray-600">وجهة النظر الكاثوليكية:</strong> (توجد آراء متنوعة) البعض يرى أن غير المؤمنين الذين يعملون الصالحات يمكن أن يتبرروا بدم المسيح بأعمالهم، لأن المسيح مات عن الجميع.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- القسم الثالث: البروتستانت -->
+            <section class="bg-white rounded-lg shadow-md overflow-hidden">
+                <h2 class="text-2xl font-bold bg-purple-700 text-white p-4">
+                    الاختلافات مع البروتستانت
+                </h2>
+                <div class="p-4 space-y-4">
+                    <!-- نقطة 1: الصوم -->
+                    <div class="accordion-item">
+                        <button class="accordion-button flex justify-between items-center w-full text-lg font-semibold text-right p-3 bg-purple-50 rounded-lg hover:bg-purple-100 transition-colors" aria-expanded="false">
+                            <div class="flex items-center">
+                                <span class="gemini-trigger" data-context="مفهوم الصوم - الرد على الاعتراضات البروتستانتية (الصوم الجماعي، المواعيد، الطعام النباتي)">✨</span>
+                                <span>الصوم</span>
+                            </div>
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                        </button>
+                        <div class="accordion-content p-3 text-gray-700 space-y-2">
+                            <p><strong class="text-blue-600">وجهة النظر الأرثوذكسية:</strong> يوجد صوم فردي وجماعي (أع 13، يون 3). تحديد المواعيد هو لتنظيم العبادة الجماعية (زك 8: 19). الطعام النباتي هو انقطاع جزئي، وهو الطعام الأصلي للإنسان (دانيال 1).</p>
+                            <p><strong class="text-gray-600">وجهة النظر البروتستانتية:</strong> الصوم يجب أن يكون في الخفاء (مت 6: 17). يعترضون على المواعيد الثابتة (كو 2) وعلى الطعام النباتي (1 تي 4: 1).</p>
+                        </div>
+                    </div>
+                    
+                    <!-- نقطة 2: الحكم الألفي -->
+                    <div class="accordion-item">
+                        <button class="accordion-button flex justify-between items-center w-full text-lg font-semibold text-right p-3 bg-purple-50 rounded-lg hover:bg-purple-100 transition-colors" aria-expanded="false">
+                            <div class="flex items-center">
+                                <span class="gemini-trigger" data-context="عقيدة الحكم الألفي - لماذا هو رمزي وليس حرفي؟">✨</span>
+                                <span>الحكم الألفي</span>
+                            </div>
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                        </button>
+                        <div class="accordion-content p-3 text-gray-700 space-y-2">
+                            <p><strong class="text-blue-600">وجهة النظر الأرثوذكسية:</strong> مجيء المسيح الثاني للدينونة، وليس لملك أرضي. "لا يكون لملكه انقضاء" (لا يُحد بزمن). رقم 1000 رمزي (10*10*10) يرمز للكمال ويشير للفترة من صلب المسيح حتى مجيئه الثاني.</p>
+                            <p><strong class="text-gray-600">وجهة النظر البروتستانتية (بعض الطوائف):</strong> المسيح سيأتي ليحكم ألف سنة حرفياً على الأرض بسلام، ثم يُحل الشيطان.</p>
+                        </div>
+                    </div>
+
+                    <!-- نقطة 3: التوبة والأسرار -->
+                    <div class="accordion-item">
+                        <button class="accordion-button flex justify-between items-center w-full text-lg font-semibold text-right p-3 bg-purple-50 rounded-lg hover:bg-purple-100 transition-colors" aria-expanded="false">
+                            <div class="flex items-center">
+                                <span class="gemini-trigger" data-context="سر التوبة والاعتراف - لماذا هو سر ضروري للخلاص؟">✨</span>
+                                <span>التوبة والأسرار</span>
+                            </div>
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                        </button>
+                        <div class="accordion-content p-3 text-gray-700 space-y-2">
+                            <p><strong class="text-blue-600">وجهة النظر الأرثوذكسية:</strong> التوبة هي سر من الأسرار السبعة، والاعتراف جزء أساسي منه "مَنْ غَفَرْتُمْ خَطَايَاهُ تُغْفَرُ لَهُ" (يو 20). الأسرار (مثل المعمودية والإفخارستيا) لازمة للخلاص.</p>
+                            <p><strong class="text-gray-600">وجهة النظر البروتستانتية:</strong> لا يعترفون بالأسرار السبعة. الخلاص بدم المسيح (بالإيمان فقط). التوبة هي تغيير داخلي ولا تتطلب اعترافاً لكاهن.</p>
+                        </div>
+                    </div>
+                    
+                    <!-- نقطة 4: وساطة الكنيسة والشفاعة -->
+                    <div class="accordion-item">
+                        <button class="accordion-button flex justify-between items-center w-full text-lg font-semibold text-right p-3 bg-purple-50 rounded-lg hover:bg-purple-100 transition-colors" aria-expanded="false">
+                            <div class="flex items-center">
+                                <span class="gemini-trigger" data-context="الشفاعة والوساطة - الفرق بين الشفاعة الكفارية والشفاعة التوسلية">✨</span>
+                                <span>وساطة الكنيسة والشفاعة</span>
+                            </div>
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                        </button>
+                        <div class="accordion-content p-3 text-gray-700 space-y-2">
+                            <p><strong class="text-blue-600">وجهة النظر الأرثوذكسية:</strong> تفرق بين الشفاعة "الكفارية" (المسيح وحده) والشفاعة "التوسلية" (القديسون والملائكة والكنيسة). الكنيسة وسيط لتسليم الإيمان والأسرار، والكهنوت ضروري (يو 1: 7 "ليؤمن الكل بواسطته").</p>
+                            <p><strong class="text-gray-600">وجهة النظر البروتستانتية:</strong> ينكرون الشفاعة التوسلية ووساطة الكنيسة والكهنوت، معتمدين على "لَنَا شَفِيعٌ عِنْدَ الآبِ... يَسُوعُ الْمَسِيحُ الْبَارُّ" (1 يو 2). الخلاص علاقة مباشرة مع الله.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <!-- النافذة المنبثقة (Modal) لمساعد المذاكرة -->
+    <div id="gemini-modal" class="modal-overlay hidden" aria-labelledby="modal-title" role="dialog" aria-modal="true">
+        <div class="modal-content relative">
+            <!-- زر الإغلاق -->
+            <button id="close-modal-btn" class="absolute top-4 left-4 text-gray-500 hover:text-gray-800">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+            </button>
+
+            <h2 class="text-2xl font-bold text-blue-800 mb-4" id="modal-title">✨ مساعد المذاكرة</h2>
+            <p class="text-gray-600 mb-4">اطرح سؤالاً حول النقطة المحددة، أو اطلب مزيداً من الشرح، الأدلة الكتابية، أو المقارنات.</p>
+            
+            <textarea id="gemini-prompt" class="w-full h-32 p-2 border border-gray-300 rounded-lg" placeholder="مثال: اشرح لي مصطلح 'ميافيزيس' بالتفصيل..."></textarea>
+            
+            <button id="gemini-submit-btn" class="w-full mt-4 bg-blue-700 text-white font-semibold py-2 px-4 rounded-lg hover:bg-blue-800 transition-colors">
+                اسأل Gemini
+            </button>
+
+            <!-- منطقة النتائج والمؤشر -->
+            <div id="gemini-loading" class="hidden text-center mt-4">
+                <div class="inline-block h-8 w-8 animate-spin rounded-full border-4 border-solid border-blue-600 border-r-transparent" role="status">
+                    <span class="sr-only">Loading...</span>
+                </div>
+                <p class="text-gray-600">...جاري تحضير الإجابة</p>
+            </div>
+            
+            <div id="gemini-result" class="mt-4 p-3 bg-gray-50 rounded-lg border border-gray-200 text-gray-800" style="white-space: pre-wrap;"></div>
+        </div>
+    </div>
+
+    <!-- النافذة المنبثقة (Modal) للوظائف الشاملة -->
+    <div id="gemini-global-modal" class="modal-overlay hidden" aria-labelledby="global-modal-title" role="dialog" aria-modal="true">
+        <div class="modal-content relative">
+            <!-- زر الإغلاق -->
+            <button id="close-global-modal-btn" class="absolute top-4 left-4 text-gray-500 hover:text-gray-800">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+            </button>
+    
+            <h2 class="text-2xl font-bold text-blue-800 mb-4" id="global-modal-title">✨ مساعد المذاكرة</h2>
+    
+            <!-- منطقة النتائج والمؤشر -->
+            <div id="gemini-global-loading" class="text-center mt-4">
+                <div class="inline-block h-8 w-8 animate-spin rounded-full border-4 border-solid border-blue-600 border-r-transparent" role="status">
+                    <span class="sr-only">Loading...</span>
+                </div>
+                <p class="text-gray-600">...جاري تحضير الطلب</p>
+            </div>
+            
+            <div id="gemini-global-result" class="mt-4 p-3 bg-gray-50 rounded-lg border border-gray-200 text-gray-800" style="white-space: pre-wrap;"></div>
+        </div>
+    </div>
+
+    <!-- السكريبت الخاص بالأكورديون -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            // الحصول على جميع أزرار الأكورديون
+            const accordionButtons = document.querySelectorAll('.accordion-button');
+            
+            accordionButtons.forEach(button => {
+                button.addEventListener('click', (e) => {
+                    // منع إغلاق/فتح الأكورديون عند الضغط على زر Gemini
+                    if (e.target.closest('.gemini-trigger')) {
+                        return;
+                    }
+
+                    // العنصر التالي للزر وهو المحتوى
+                    const content = button.nextElementSibling;
+                    // حالة الزر الحالية (مفتوح أم مغلق)
+                    const isExpanded = button.getAttribute('aria-expanded') === 'true';
+                    
+                    // فتح أو إغلاق القسم الحالي
+                    if (isExpanded) {
+                        button.setAttribute('aria-expanded', 'false');
+                        content.style.display = 'none';
+                    } else {
+                        button.setAttribute('aria-expanded', 'true');
+                        content.style.display = 'block';
+                    }
+                });
+            });
+        });
+    </script>
+
+    <!-- سكريبت مساعد Gemini -->
+    <script>
+        // عناصر النافذة
+        const modal = document.getElementById('gemini-modal');
+        const closeModalBtn = document.getElementById('close-modal-btn');
+        const submitBtn = document.getElementById('gemini-submit-btn');
+        const promptTextarea = document.getElementById('gemini-prompt');
+        const resultDiv = document.getElementById('gemini-result');
+        const loadingIndicator = document.getElementById('gemini-loading');
+        const geminiTriggers = document.querySelectorAll('.gemini-trigger');
+
+        // وظيفة لفتح النافذة
+        function openModal(context = '') {
+            promptTextarea.value = `اشرح لي هذه النقطة بالتفصيل: "${context}". ما هي أهم الأدلة الكتابية والآبائية لدعمها؟ وكيف تختلف عن آراء الطوائف الأخرى المذكورة؟`;
+            resultDiv.innerHTML = '';
+            resultDiv.classList.add('hidden');
+            loadingIndicator.classList.add('hidden');
+            modal.classList.remove('hidden');
+        }
+
+        // وظيفة لإغلاق النافذة
+        function closeModal() {
+            modal.classList.add('hidden');
+        }
+
+        // ربط الأحداث
+        geminiTriggers.forEach(trigger => {
+            trigger.addEventListener('click', (e) => {
+                e.stopPropagation(); // منع الأكورديون من الفتح/الإغلاق
+                const context = trigger.getAttribute('data-context');
+                openModal(context);
+            });
+        });
+        
+        closeModalBtn.addEventListener('click', closeModal);
+        modal.addEventListener('click', (e) => {
+            // إغلاق النافذة عند الضغط خارج المحتوى
+            if (e.target === modal) {
+                closeModal();
+            }
+        });
+        
+        submitBtn.addEventListener('click', callGeminiAPI);
+
+        // دالة لإعادة المحاولة مع تراجع أسي
+        async function retryWithBackoff(fetchFunction, maxRetries = 3, initialDelay = 1000) {
+            let delay = initialDelay;
+            for (let i = 0; i < maxRetries; i++) {
+                try {
+                    const response = await fetchFunction();
+                    if (!response.ok) {
+                        // رمي خطأ ليتم التقاطه في كتلة catch
+                        throw new Error(`HTTP error! status: ${response.status}`);
+                    }
+                    return response; // نجاح
+                } catch (error) {
+                    // لا تطبع أخطاء الشبكة أو إعادة المحاولة في الكونسول
+                    if (i === maxRetries - 1) {
+                        // تم الوصول للحد الأقصى، رمي الخطأ النهائي
+                        throw error;
+                    }
+                    // الانتظار قبل إعادة المحاولة
+                    await new Promise(resolve => setTimeout(resolve, delay));
+                    delay *= 2; // مضاعفة مدة الانتظار
+                }
+            }
+        }
+
+        // دالة استدعاء Gemini API
+        async function callGeminiAPI() {
+            const userQuery = promptTextarea.value;
+            if (!userQuery.trim()) return;
+
+            // إظهار مؤشر التحميل وإخفاء النتائج السابقة
+            loadingIndicator.classList.remove('hidden');
+            resultDiv.classList.add('hidden');
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'جاري المعالجة...';
+            
+            const apiKey = ""; // اترك هذا فارغًا، سيتم توفيره بواسطة البيئة
+            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${apiKey}`;
+
+            // تعليمات النظام لـ Gemini
+            const systemPrompt = `أنت مساعد متخصص في اللاهوت المسيحي المقارن، وخلفيتك هي اللاهوت الأرثوذكسي (القبطي/الشرقي). مهمتك هي مساعدة طالب يذاكر الفروقات العقائدية. عندما يسألك عن عقيدة، اشرحها بوضوح وقارنها بآراء الطوائف الأخرى (كاثوليك، بروتستانت، روم أرثوذكس) بموضوعية وأمانة أكاديمية، مع توضيح وجهة النظر الأرثوذكسية التي يدرسها الطالب. اجعل إجابتك منظمة وسهلة القراءة.`;
+
+            const payload = {
+                contents: [{ parts: [{ text: userQuery }] }],
+                systemInstruction: {
+                    parts: [{ text: systemPrompt }]
+                },
+            };
+
+            try {
+                const fetchFunction = () => fetch(apiUrl, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                
+                const response = await retryWithBackoff(fetchFunction);
+                const result = await response.json();
+                
+                const candidate = result.candidates?.[0];
+                if (candidate && candidate.content?.parts?.[0]?.text) {
+                    const text = candidate.content.parts[0].text;
+                    resultDiv.textContent = text;
+                    resultDiv.classList.remove('hidden');
+                } else {
+                    throw new Error("لم يتم العثور على محتوى في استجابة API.");
+                }
+
+            } catch (error) {
+                // إظهار رسالة خطأ بسيطة للمستخدم
+                resultDiv.textContent = "عذراً، حدث خطأ أثناء محاولة الحصول على إجابة. يرجى المحاولة مرة أخرى.";
+                resultDiv.classList.remove('hidden');
+            } finally {
+                // إخفاء مؤشر التحميل وإعادة تفعيل الزر
+                loadingIndicator.classList.add('hidden');
+                submitBtn.disabled = false;
+                submitBtn.textContent = 'اسأل Gemini';
+            }
+        }
+
+        // --- جديد: سكريبت الوظائف الشاملة ---
+
+        // عناصر النافذة الشاملة
+        const globalModal = document.getElementById('gemini-global-modal');
+        const closeGlobalModalBtn = document.getElementById('close-global-modal-btn');
+        const globalResultDiv = document.getElementById('gemini-global-result');
+        const globalLoadingIndicator = document.getElementById('gemini-global-loading');
+        const globalModalTitle = document.getElementById('global-modal-title');
+
+        // أزرار التشغيل
+        const keyTermsBtn = document.getElementById('key-terms-btn');
+        const quizMeBtn = document.getElementById('quiz-me-btn');
+
+        // وظيفة لفتح النافذة الشاملة
+        function openGlobalModal(title) {
+            globalModalTitle.textContent = title;
+            globalResultDiv.innerHTML = '';
+            globalResultDiv.classList.add('hidden');
+            globalLoadingIndicator.classList.remove('hidden'); // إظهار التحميل فوراً
+            modal.classList.add('hidden'); // إغلاق النافذة الأولى إذا كانت مفتوحة
+            globalModal.classList.remove('hidden');
+        }
+
+        // وظيفة لإغلاق النافذة الشاملة
+        function closeGlobalModal() {
+            globalModal.classList.add('hidden');
+        }
+
+        // ربط أحداث النافذة الشاملة
+        closeGlobalModalBtn.addEventListener('click', closeGlobalModal);
+        globalModal.addEventListener('click', (e) => {
+            if (e.target === globalModal) {
+                closeGlobalModal();
+            }
+        });
+
+        // ربط أزرار الوظائف
+        keyTermsBtn.addEventListener('click', () => {
+            openGlobalModal('✨ أهم المصطلحات اللاهوتية');
+            // استدعاء Gemini مع prompt خاص بالمصطلحات
+            const prompt = `بناءً على ملخص اللاهوت المقارن هذا، قم بإنشاء قائمة بـ 10 مصطلحات لاهوتية رئيسية (مثل: ميافيزيس، فيليوكوي، المطهر، تأليه الإنسان). لكل مصطلح، قدم تعريفاً موجزاً من منظور اللاهوت الأرثوذكسي.`;
+            callGlobalGeminiAPI(prompt, keyTermsBtn);
+        });
+
+        quizMeBtn.addEventListener('click', () => {
+            openGlobalModal('✨ اختبر معلوماتي');
+            // استدعاء Gemini مع prompt خاص بالاختبار
+            const prompt = `بناءً على ملخص اللاهوت المقارن هذا، قم بإنشاء اختبار قصير من 5 أسئلة (اختيار من متعدد) لاختبار فهم الفروقات بين الطوائف. قدم السؤال، 4 خيارات، ثم اذكر الإجابة الصحيحة مع شرح مختصر لسبب صحتها.`;
+            callGlobalGeminiAPI(prompt, quizMeBtn);
+        });
+
+        // دالة استدعاء Gemini API للوظائف الشاملة
+        async function callGlobalGeminiAPI(userQuery, buttonElement) {
+            const originalButtonText = buttonElement.innerHTML;
+            buttonElement.disabled = true;
+            buttonElement.innerHTML = `<div class="inline-block h-5 w-5 animate-spin rounded-full border-2 border-solid border-white border-r-transparent" role="status"></div> ...`;
+
+            const apiKey = ""; // اترك هذا فارغًا
+            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${apiKey}`;
+
+            // تعليمات النظام لـ Gemini
+            const systemPrompt = `أنت مساعد متخصص في اللاهوت المسيحي المقارن، وخلفيتك هي اللاهوت الأرثوذكسي (القبطي/الشرقي). مهمتك هي مساعدة طالب يذاكر. قم بتنفيذ الطلب (سواء إنشاء اختبار أو قائمة مصطلحات) بناءً على الملخص المقدم. اجعل إجابتك منظمة وسهلة القراءة.`;
+
+            const payload = {
+                contents: [{ parts: [{ text: userQuery }] }],
+                systemInstruction: {
+                    parts: [{ text: systemPrompt }]
+                },
+            };
+
+            try {
+                // استخدام دالة إعادة المحاولة الموجودة مسبقاً
+                const fetchFunction = () => fetch(apiUrl, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                
+                const response = await retryWithBackoff(fetchFunction); // Assumes retryWithBackoff is defined above
+                const result = await response.json();
+                
+                const candidate = result.candidates?.[0];
+                if (candidate && candidate.content?.parts?.[0]?.text) {
+                    const text = candidate.content.parts[0].text;
+                    globalResultDiv.textContent = text;
+                    globalResultDiv.classList.remove('hidden');
+                } else {
+                    throw new Error("لم يتم العثور على محتوى في استجابة API.");
+                }
+
+            } catch (error) {
+                globalResultDiv.textContent = "عذراً، حدث خطأ أثناء محاولة الحصول على إجابة. يرجى المحاولة مرة أخرى.";
+                globalResultDiv.classList.remove('hidden');
+            } finally {
+                globalLoadingIndicator.classList.add('hidden');
+                buttonElement.disabled = false;
+                buttonElement.innerHTML = originalButtonText;
+            }
+        }
+    </script>
+
+</body>
+</html>
+
